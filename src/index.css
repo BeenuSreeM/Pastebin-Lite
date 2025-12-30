@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pastebin Lite Design System - Dark terminal aesthetic */
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 240 5% 90%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 240 5% 90%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 240 5% 90%;
+
+    --primary: 187 94% 48%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 240 5% 16%;
+    --secondary-foreground: 240 5% 90%;
+
+    --muted: 240 5% 16%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 187 94% 48%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 240 5% 90%;
+
+    --border: 240 5% 20%;
+    --input: 240 5% 20%;
+    --ring: 187 94% 48%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 10% 6%;
+    --sidebar-foreground: 240 5% 90%;
+    --sidebar-primary: 187 94% 48%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 5% 16%;
+    --sidebar-accent-foreground: 240 5% 90%;
+    --sidebar-border: 240 5% 20%;
+    --sidebar-ring: 187 94% 48%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  .glow-effect {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15), 0 0 40px hsl(var(--primary) / 0.05);
+  }
+  
+  .glow-effect-hover:hover {
+    box-shadow: 0 0 25px hsl(var(--primary) / 0.25), 0 0 50px hsl(var(--primary) / 0.1);
+  }
+
+  .card-interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-interactive:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 20px 40px hsl(var(--background) / 0.5), 0 0 30px hsl(var(--primary) / 0.1);
+  }
+
+  .typing-cursor::after {
+    content: '|';
+    @apply text-primary animate-pulse ml-0.5;
+  }
+
+  .terminal-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes scale-in {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}

@@ -1,0 +1,10 @@
+project_id = "gqjcjsotckeuwtoerwpw"
+
+[functions.healthz]
+verify_jwt = false
+
+[functions.pastes]
+verify_jwt = false
+
+[functions.view-paste]
+verify_jwt = false
